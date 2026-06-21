@@ -1,42 +1,30 @@
- name: Pipeline de Testes - QA
-
+name: Pipeline de Testes - QA
 on:
   push:
     branches:
       - main
-
   workflow_dispatch:
-
   schedule:
     - cron: '0 11 * * *'
-
 jobs:
   testes:
     name: Executar Testes Automatizados
     runs-on: ubuntu-latest
-
     steps:
       - name: Baixar o codigo
         uses: actions/checkout@v4
-
       - name: Configurar Python 3.11
         uses: actions/setup-python@v4
         with:
           python-version: '3.11'
-
       - name: Instalar dependencias
         run: pip install -r requirements.txt
-
       - name: Criar pasta do relatorio
         run: mkdir -p relatorio-testes
-
       - name: Executar testes e gerar relatorio
         run: |
-          pytest test_calculadora.py -v \
-            --html=relatorio-testes/relatorio.html \
-            --self-contained-html
+          pytest test_calculadora.py -v --html=relatorio-testes/relatorio.html --self-contained-html
         continue-on-error: true
-
       - name: Salvar relatorio de testes
         uses: actions/upload-artifact@v4
         if: always()
@@ -44,4 +32,3 @@ jobs:
           name: relatorio-html-testes
           path: relatorio-testes/
           retention-days: 30
-          
